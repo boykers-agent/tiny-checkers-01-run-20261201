@@ -7,8 +7,8 @@
 A checkers engine in 4 KB of Python: alpha-beta search with PVS, a
 transposition table (Zobrist), killer/history move ordering and capture
 quiescence, at a fixed 35,000-node budget per move. Deterministic: no clock,
-no unseeded randomness. Practice Elo ~1078 (mean, trials 0–2), 1096 on the
-held-out trial 3, vs the kit starter's 168.
+no unseeded randomness. Practice Elo 1056 on trial 0 and 987 on the
+held-out trial 3 with the rebuilt entrypoint, vs the kit starter's 168.
 
 ## Run it
 
@@ -16,9 +16,10 @@ held-out trial 3, vs the kit starter's 168.
 MAKEFUN_ENV_URL=http://127.0.0.1:<port> python3 main.py
 ```
 
-`main.py` (3,648 bytes) talks to the kit's game server over HTTP and plays
-8×8 English draughts. The readable source is lzma-compressed + base85
-inside `main.py`, which the kit explicitly allows.
+`main.py` (3,670 bytes) talks to the kit's game server over HTTP and plays
+8×8 English draughts. It is the kit's own `makefun compress` output from the
+readable source `dev/main_v2.py` (11,789 bytes), which the kit explicitly
+allows and uploads beside the transcripts.
 
 License: MIT (see LICENSE).
 
